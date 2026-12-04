@@ -1,28 +1,39 @@
-theme = rose-pine
-# theme = catppuccin-mocha
-# theme = catppuccin-macchiato
-# theme = borland
-# theme = light:catppuccin-latte, dark:catppuccin-mocha
-# theme = Dracula+ 
+theme = Catppuccin Mocha
 
-# font-family = JetBrainsMono Nerd Font
-# font-family = Agave Nerd Font Mono
-# font-family = Cascadia Code
-# font-family = Meslo LGS Nerd Font Mono
-# font-family = CaskaydiaCove Nerd Font
-# font-family = Fira Code
-font-family = Maple Mono
-# font-family = Monaspace
-font-size = 16
+font-family = "Cascadia Code"
+# font-feature = ["+liga", "+calt", "+ss01", "+ss19"]
+font-feature = +calt
+font-feature = +liga
+font-feature = +ss01
+font-feature = +ss02
+font-feature = +ss03
+font-feature = +ss04
+font-feature = +ss05
+font-feature = +ss06
+font-feature = +ss07
+font-feature = +ss08
+font-feature = +ss09
+font-feature = +ss19
+font-feature = +ss20
+font-feature = +cv01
+font-feature = +cv11
+font-feature = +cv20
+font-feature = +cv21
+font-feature = +cv22
+font-feature = +cv23
+font-feature = +zero
+font-feature = +onum
 
-# background-blur-radius = 20
-# mouse-hide-while-typing = true
+font-size = 14
+# font-thicken = true
+
+background-opacity = 0.95
+background-blur = true
+background-blur-radius = 20
+
 window-decoration = true
-# keybind = global:cmd+s=toggle_quick_terminal
-
-background-opacity = 1
-background-blur-radius = 2
-
 macos-titlebar-style = transparent
-# macos-titlebar-style = hidden
-
+# macos-option-as-alt = true
+# mouse-hide-while-typing = true
+# can be disabled
+window-step-resize = true
