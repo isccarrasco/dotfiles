@@ -37,22 +37,22 @@
 --     })
 --   end,
 -- })
---
--- -- 2. Java Configurations (Strict 4-Space Layout)
--- vim.api.nvim_create_autocmd("FileType", {
---   pattern = { "java" },
---   callback = function()
---     -- 1. Disable autoformatting on save exclusively for this Java file
---     vim.b.autoformat = false
---
---     -- 2. Force a 4-space indentation structure for this Java file
---     vim.opt_local.tabstop = 4 -- Visual tab width
---     vim.opt_local.shiftwidth = 4 -- Indent size for shifting blocks
---     vim.opt_local.softtabstop = 4 -- Number of spaces inserted by Tab key
---     vim.opt_local.expandtab = true -- Convert tabs to actual spaces
---   end,
--- })
---
+
+-- 2. Java Configurations (Strict 4-Space Layout)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "java" },
+  callback = function()
+    -- 1. Disable autoformatting on save exclusively for this Java file
+    vim.b.autoformat = false
+
+    -- 2. Force a 4-space indentation structure for this Java file
+    -- vim.opt_local.tabstop = 4 -- Visual tab width
+    -- vim.opt_local.shiftwidth = 4 -- Indent size for shifting blocks
+    -- vim.opt_local.softtabstop = 4 -- Number of spaces inserted by Tab key
+    -- vim.opt_local.expandtab = true -- Convert tabs to actual spaces
+  end,
+})
+
 -- -- Strip trailing whitespace on Java save, without enabling full autoformat.
 -- vim.api.nvim_create_autocmd("BufWritePre", {
 --   pattern = "*.java",
@@ -74,28 +74,21 @@
 --     vim.opt_local.expandtab = true
 --   end,
 -- })
---
--- -- 4. Database & Docker Container Configurations (Wrap long statements easily)
--- vim.api.nvim_create_autocmd("FileType", {
---   pattern = { "dockerfile", "sql" },
---   callback = function()
---     vim.opt_local.wrap = true
---   end,
--- })
---
--- -- Turn off paste mode when leaving insert
--- --vim.api.nvim_create_autocmd("InsertLeave", {
--- --  pattern = "*",
--- --  command = "set nopaste",
--- --})
---
--- -- Disable the concealing in some file formats
--- -- The default conceallevel is 3 in LazyVim
--- --vim.api.nvim_create_autocmd("FileType", {
--- --  pattern = { "json", "jsonc", "markdown" },
--- --  callback = function()
--- --    vim.wo.spell = false
--- --    vim.opt.conceallevel = 0
--- --  end,
--- --})
---
+
+-- 4. Database & Docker Container Configurations (Wrap long statements easily)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "dockerfile", "sql" },
+  callback = function()
+    vim.opt_local.wrap = true
+  end,
+})
+
+-- Disable the concealing in some file formats
+-- The default conceallevel is 3 in LazyVim
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "json", "jsonc", "markdown" },
+  callback = function()
+    vim.wo.spell = false
+    vim.opt_local.conceallevel = 0
+  end,
+})

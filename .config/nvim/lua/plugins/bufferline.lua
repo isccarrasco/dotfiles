@@ -19,12 +19,12 @@ return {
         -- 3. Reveal close button when hovering over a tab
         hover = {
           enabled = true,
-          delay = 150,
+          delay = 0,
           reveal = { "close" },
         },
 
         -- 4. Clean Nerd Font Icons
-        buffer_close_icon = "  ",
+        buffer_close_icon = "",
         modified_icon = "●",
         close_icon = "",
         left_trunc_marker = "",
