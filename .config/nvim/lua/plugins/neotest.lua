@@ -6,9 +6,6 @@ return {
     ft = "java",
     dependencies = {
       "mfussenegger/nvim-jdtls",
-      "mfussenegger/nvim-dap", -- for debugging (optional)
-      "rcarriga/nvim-dap-ui", -- recommended
-      "theHamsta/nvim-dap-virtual-text", -- recommended
     },
   },
 
@@ -21,7 +18,9 @@ return {
     },
     opts = {
       adapters = {
-        ["neotest-java"] = {},
+        ["neotest-java"] = {
+          ignore_wrapper = false, -- Use project's ./mvnw or ./gradlew wrapper
+        },
         ["neotest-python"] = {
           runner = "pytest",
           args = { "--no-header", "--no-summary", "-q" },
