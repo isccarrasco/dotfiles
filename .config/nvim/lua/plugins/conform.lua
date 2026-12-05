@@ -3,6 +3,9 @@ return {
   opts = {
     formatters_by_ft = {
       java = { "google-java-format" },
+      -- Stop Prettier from padding/bloating Markdown tables on save
+      markdown = {},
+      ["markdown.mdx"] = {},
     },
   },
   keys = {
