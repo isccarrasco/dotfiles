@@ -4,24 +4,24 @@ return {
     opts = {
       servers = {
         cssls = {},
-        eslint = {
-          settings = {
-            workingDirectories = { mode = "auto" },
-            format = false,
-          },
-        },
-        vtsls = {
-          settings = {
-            vtsls = {
-              autoUseWorkspaceTsdk = true,
-            },
-          },
-        },
-        marksman = {},
-        pyright = {},
-        jdtls = {},
-        -- sts6 = {},
-        sts4 = {},
+        -- eslint = {
+        --   settings = {
+        --     workingDirectories = { mode = "auto" },
+        --     format = false,
+        --   },
+        -- },
+        -- vtsls = {
+        --   settings = {
+        --     vtsls = {
+        --       autoUseWorkspaceTsdk = true,
+        --     },
+        --   },
+        -- },
+        -- marksman = {},
+        -- pyright = {},
+        -- jdtls = {},
+        -- -- sts6 = {},
+        -- sts4 = {},
         ["*"] = {
           keys = {
             {
@@ -40,11 +40,11 @@ return {
           },
         },
       },
-      setup = {
-        jdtls = function()
-          return true -- avoid duplicate servers
-        end,
-      },
+      -- setup = {
+      --   jdtls = function()
+      --     return true -- avoid duplicate servers
+      --   end,
+      -- },
     },
   },
 }
