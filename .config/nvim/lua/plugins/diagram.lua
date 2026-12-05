@@ -38,8 +38,12 @@ return {
       -- max_width = nil,
       -- max_height = nil,
       -- max_width_window_percentage = nil,
-      max_height_window_percentage = 50,
-      -- scale_factor = 1.0,
+
+      -- 1. Increase max allowed window size & scale factor so images aren't shrunk down
+      max_width_window_percentage = 90,
+      max_height_window_percentage = 85, -- Was 50; raising to 85 lets diagrams grow much taller
+      scale_factor = 1.5, -- Multiplies rendered image display size in terminal cells
+
       -- kitty_direct_chunk_size = 4096,
       window_overlap_clear_enabled = false,
       window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "snacks_notif" }, -- , "scrollview", "scrollview_sign" },
@@ -65,7 +69,10 @@ return {
         mermaid = {
           theme = "default",
           background = "transparent",
-          scale = 2,
+          -- 2. Double the Mermaid output resolution (was 1 or 2 -> set to 3 or 4)
+          scale = 4,
+          width = 1600, -- Gives wide flowcharts/sequence diagrams room to expand
+
           -- width = nil,
           -- height = nil,
           -- cli_args = nil,
@@ -76,8 +83,8 @@ return {
         },
         d2 = {
           theme_id = 200,
+          scale = 2,
           -- dark_theme_id = nil,
-          -- scale = nil,
           -- layout = nil,
           -- sketch = nil,
           -- cli_args = nil,

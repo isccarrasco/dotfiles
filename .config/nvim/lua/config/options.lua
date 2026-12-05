@@ -82,3 +82,10 @@ vim.opt.colorcolumn = "80"
 
 vim.opt.scrolloff = 10
 vim.g.lazyvim_prettier_needs_config = true
+
+vim.filetype.add({
+  extension = {
+    mmd = "mermaid",
+    mermaid = "mermaid",
+  },
+})

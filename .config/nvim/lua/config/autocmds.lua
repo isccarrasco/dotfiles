@@ -92,3 +92,78 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.conceallevel = 0
   end,
 })
+
+-- Render standalone .mmd / .mermaid files inline using mmdc + image.nvim
+vim.api.nvim_create_autocmd({ "BufWinEnter", "BufWritePost" }, {
+  pattern = { "*.mmd", "*.mermaid" },
+  callback = function(args)
+    local file = vim.api.nvim_buf_get_name(args.buf)
+    if file == "" or vim.fn.filereadable(file) == 0 then
+      return
+    end
+
+    -- Cache rendered PNG in /tmp using a hash of the file path
+    local out_png = "/tmp/nvim-mmd-" .. vim.fn.sha256(file):sub(1, 16) .. ".png"
+
+    vim.fn.jobstart({
+      "mmdc",
+      "-i",
+      file,
+      "-o",
+      out_png,
+      "-t",
+      "dark",
+      "-b",
+      "transparent",
+      "-s",
+      "3",
+    }, {
+      on_exit = function(_, code)
+        if code ~= 0 then
+          return
+        end
+        vim.schedule(function()
+          if not vim.api.nvim_buf_is_valid(args.buf) then
+            return
+          end
+          local ok, image_api = pcall(require, "image")
+          if not ok then
+            return
+          end
+
+          local win = vim.fn.bufwinid(args.buf)
+          if win == -1 then
+            return
+          end
+
+          -- Clear previous render for this buffer before drawing the updated one
+          image_api.clear(args.buf)
+
+          -- y is 0-indexed in image.nvim, so the last line is (line_count - 1)
+          local last_line = math.max(0, vim.api.nvim_buf_line_count(args.buf) - 1)
+
+          local img = image_api.from_file(out_png, {
+            buffer = args.buf,
+            window = win,
+            with_virtual_padding = true,
+            y = last_line,
+          })
+          if img then
+            img:render()
+          end
+        end)
+      end,
+    })
+  end,
+})
+
+-- Clear the rendered image when leaving the .mmd buffer
+vim.api.nvim_create_autocmd("BufLeave", {
+  pattern = { "*.mmd", "*.mermaid" },
+  callback = function(args)
+    local ok, image_api = pcall(require, "image")
+    if ok then
+      image_api.clear(args.buf)
+    end
+  end,
+})
