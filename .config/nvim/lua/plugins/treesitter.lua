@@ -9,37 +9,16 @@ return {
 
       -- Safely append your custom languages to the existing list
       vim.list_extend(opts.ensure_installed, {
-        "bash",
-        "gitignore",
-        "http",
-        "cpp",
-        "cmake",
-        "python",
-        "java",
         "groovy",
         "go",
-        "php",
-        "javascript",
-        "typescript",
-        "lua",
-        "html",
         "css",
         "scss",
-        "json",
         "xml",
-        "markdown",
-        "markdown_inline",
-        "astro",
         "fish",
         "graphql",
         "svelte",
         "mermaid", -- Mermaid.js Diagrams
-
-        "query",
-        "regex",
-        "tsx",
-        "vim",
-        "yaml",
+        "cypher",
       })
 
       -- Return the updated opts table
@@ -49,13 +28,12 @@ return {
     init = function()
       vim.filetype.add({
         extension = {
-          mdx = "mdx",
           cypher = "cypher", -- Maps .cypher files to the cypher filetype
           cql = "cypher", -- Maps .cql files to the cypher filetype
+          mmd = "mermaid",
+          mermaid = "mermaid",
         },
       })
-      -- Bind the mdx filetype to the markdown parser
-      vim.treesitter.language.register("markdown", "mdx")
     end,
   },
 }
