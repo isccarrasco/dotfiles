@@ -12,7 +12,7 @@ local function trim(value)
 end
 
 local function file_exists(path)
-  return vim.loop.fs_stat(path) ~= nil
+  return (vim.uv or vim.loop).fs_stat(path) ~= nil
 end
 
 local function read_first_line(path)
@@ -124,41 +124,55 @@ local function connected_settings(root)
         },
       },
     },
-  }, server_url, project_key
+  },
+    server_url,
+    project_key
 end
 
 function M.setup()
   local extension_path = vim.fn.stdpath("data") .. "/mason/packages/sonarlint-language-server/extension"
-  local analyzers = extension_path .. "/analyzers/"
+  local server_jar = extension_path .. "/server/sonarlint-ls.jar"
+  local java_bin = vim.fn.exepath("java")
+  local node_bin = vim.fn.exepath("node")
+
+  if java_bin == "" or not file_exists(server_jar) then
+    vim.notify("SonarQube: java or sonarlint-ls.jar not found", vim.log.levels.WARN)
+    return
+  end
+
+  local analyzers_dir = extension_path .. "/analyzers/"
+  local candidate_analyzers = {
+    -- TypeScript, JavaScript and React
+    "sonarjs.jar",
+
+    -- Java and Quarkus
+    "sonarjava.jar",
+    "sonarjavasymbolicexecution.jar",
+
+    -- Python
+    "sonarpython.jar",
+
+    -- Supporting formats
+    "sonarhtml.jar",
+    "sonariac.jar",
+    "sonartext.jar",
+    "sonarxml.jar",
+  }
+
+  local cmd = { java_bin, "-jar", server_jar, "-stdio", "-analyzers" }
+  for _, jar in ipairs(candidate_analyzers) do
+    local full_path = analyzers_dir .. jar
+    if file_exists(full_path) then
+      table.insert(cmd, full_path)
+    end
+  end
 
   require("sonarqube").setup({
     -- This plugin runs SonarLint locally. Connected Mode is injected below as
     -- sonarlint.* settings, which is the layer SonarLint LS actually reads.
     lsp = {
       log_level = "OFF",
-      cmd = {
-        vim.fn.exepath("java"),
-        "-jar",
-        extension_path .. "/server/sonarlint-ls.jar",
-        "-stdio",
-        "-analyzers",
-
-        -- TypeScript, JavaScript and React
-        analyzers .. "sonarjs.jar",
-
-        -- Java and Quarkus
-        analyzers .. "sonarjava.jar",
-        analyzers .. "sonarjavasymbolicexecution.jar",
-
-        -- Python
-        analyzers .. "sonarpython.jar",
-
-        -- Supporting formats
-        analyzers .. "sonarhtml.jar",
-        analyzers .. "sonariac.jar",
-        analyzers .. "sonartext.jar",
-        analyzers .. "sonarxml.jar",
-      },
+      cmd = cmd,
     },
 
     rules = {
@@ -177,7 +191,7 @@ function M.setup()
 
     javascript = {
       enabled = true,
-      clientNodePath = vim.fn.exepath("node"),
+      clientNodePath = node_bin ~= "" and node_bin or nil,
     },
 
     php = { enabled = false },
@@ -244,19 +258,23 @@ function M.setup()
     local _, server_url, project_key = connected_settings(root)
     local configured_token = token()
 
-    vim.notify(table.concat({
-      "SonarQube Connected Mode",
-      "server: " .. (server_url or DEFAULT_SERVER_URL),
-      "project: " .. (project_key or "<unresolved>"),
-      "connection: " .. CONNECTION_ID,
-      "token: " .. (configured_token and "configured" or "MISSING"),
-    }, "\n"), vim.log.levels.INFO)
+    vim.notify(
+      table.concat({
+        "SonarQube Connected Mode",
+        "server: " .. (server_url or DEFAULT_SERVER_URL),
+        "project: " .. (project_key or "<unresolved>"),
+        "connection: " .. CONNECTION_ID,
+        "token: " .. (configured_token and "configured" or "MISSING"),
+      }, "\n"),
+      vim.log.levels.INFO
+    )
   end, {})
 end
 
 return {
   {
     "iamkarasik/sonarqube.nvim",
+    event = "VeryLazy",
     dependencies = { "neovim/nvim-lspconfig" },
     config = M.setup,
   },
