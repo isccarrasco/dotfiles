@@ -7,3 +7,4 @@ foo.*
 *.log
 data
 sonarqube-token
+lazy-lock.json
