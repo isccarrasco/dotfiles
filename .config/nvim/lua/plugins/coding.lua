@@ -13,48 +13,14 @@ return {
   {
     "rachartier/tiny-code-action.nvim",
     dependencies = {
-      -- It seamlessly works with LazyVim's default pickers:
       { "nvim-lua/plenary.nvim" },
-      -- { "nvim-telescope/telescope.nvim" },
-      -- { "ibhagwan/fzf-lua" }, -- Uncomment if you use the fzf extra
     },
     event = "LspAttach",
     opts = {
-      -- You can use "vim" (builtin diff), or "delta" if you have git-delta installed
-      -- backend = "vim",
-
       -- 1. Switch the rendering engine to Delta
-      backend = "vim",
-      -- backend = "delta",
-
-      -- 2. Pass specific styling arguments to the Delta binary
-      -- backend_opts = {
-      --   delta = {
-      --     args = {
-      --       "--line-numbers",
-      --       "--side-by-side",
-      --       -- Allows Delta to dynamically inherit your active Ghostty colorscheme
-      --       -- "--theme",
-      --       -- "ansi",
-      --       -- Disables terminal paging artifacts inside the Neovim float
-      --       "--paging",
-      --       "never",
-      --       -- "--width", "120",
-      --       -- "--theme", "Visual Studio Dark+", -- Changes syntax theme if needed
-      --     },
-      --   },
-      -- },
+      -- backend = "vim",
+      backend = "delta",
     },
-    -- keys = {
-    --   {
-    --     "<leader>ca",
-    --     function()
-    --       require("tiny-code-action").code_action({})
-    --     end,
-    --     mode = { "n", "x" },
-    --     desc = "Tiny Code Action",
-    --   },
-    -- },
   },
   {
     "saghen/blink.cmp",
@@ -81,7 +47,6 @@ return {
         menu = {
           -- Automatically show the completion menu as you type
           auto_show = true,
-
           border = "rounded",
           draw = {
             columns = {
@@ -97,7 +62,8 @@ return {
         list = {
           selection = {
             -- Automatically preselect the first item in the list (JetBrains style)
-            preselect = false, -- true,
+            -- preselect = false, -- Set to true if you want Enter to accept the 1st item without pressing Tab,
+            preselect = true,
             -- Set to true if you want typing to automatically insert the selection
             auto_insert = false,
           },
@@ -124,22 +90,40 @@ return {
   {
     "andythigpen/nvim-coverage",
     dependencies = { "nvim-lua/plenary.nvim" },
-    config = function()
-      require("coverage").setup({
-        commands = true, -- Adds global commands like :Coverage
-        highlights = {
-          -- Customize colors to match your theme
-          covered = { fg = "#B5CEA8" }, -- Green for tested code
-          uncovered = { fg = "#F44747" }, -- Red for code missing tests
-        },
-        signs = {
-          -- Visual indicators on the left sign-column
-          covered = { text = "▎" },
-          uncovered = { text = "▎" },
-        },
-      })
-    end,
+    cmd = { "Coverage", "CoverageToggle", "CoverageLoad", "CoverageSummary" },
+    keys = {
+      { "<leader>tc", "<cmd>CoverageToggle<cr>", desc = "Toggle Test Coverage" },
+      { "<leader>tC", "<cmd>CoverageSummary<cr>", desc = "Test Coverage Summary" },
+    },
+    opts = {
+      commands = true, -- Adds global commands like :Coverage
+      highlights = {
+        -- Customize colors to match your theme
+        covered = { fg = "#B5CEA8" }, -- Green for tested code
+        uncovered = { fg = "#F44747" }, -- Red for code missing tests
+      },
+      signs = {
+        -- Visual indicators on the left sign-column
+        covered = { text = "▎" },
+        uncovered = { text = "▎" },
+      },
+    },
   },
+
+  {
+    "ThePrimeagen/refactoring.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    keys = {
+      { "<leader>re", ":Refactor extract ", mode = "x", desc = "Extract Function" },
+      { "<leader>rv", ":Refactor extract_var ", mode = "x", desc = "Extract Variable" },
+      { "<leader>ri", ":Refactor inline_var", mode = { "n", "x" }, desc = "Inline Variable" },
+    },
+    opts = {},
+  },
+
   {
     "folke/noice.nvim",
     opts = {
@@ -154,6 +138,20 @@ return {
           },
         },
       },
+    },
+  },
+
+  {
+    "JavaHello/spring-boot.nvim",
+    ft = { "java", "yaml", "jproperties" },
+    dependencies = {
+      "mfussenegger/nvim-jdtls",
+    },
+    opts = {
+      -- Only start Spring Boot LS when the project actually has a Spring Boot dependency
+      project_filter = function(root_dir)
+        return require("spring_boot.util").has_spring_boot_dependency(root_dir)
+      end,
     },
   },
 }
