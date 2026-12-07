@@ -88,29 +88,6 @@ return {
     },
   },
   {
-    "andythigpen/nvim-coverage",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    cmd = { "Coverage", "CoverageToggle", "CoverageLoad", "CoverageSummary" },
-    keys = {
-      { "<leader>tc", "<cmd>CoverageToggle<cr>", desc = "Toggle Test Coverage" },
-      { "<leader>tC", "<cmd>CoverageSummary<cr>", desc = "Test Coverage Summary" },
-    },
-    opts = {
-      commands = true, -- Adds global commands like :Coverage
-      highlights = {
-        -- Customize colors to match your theme
-        covered = { fg = "#B5CEA8" }, -- Green for tested code
-        uncovered = { fg = "#F44747" }, -- Red for code missing tests
-      },
-      signs = {
-        -- Visual indicators on the left sign-column
-        covered = { text = "▎" },
-        uncovered = { text = "▎" },
-      },
-    },
-  },
-
-  {
     "ThePrimeagen/refactoring.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -123,7 +100,6 @@ return {
     },
     opts = {},
   },
-
   {
     "folke/noice.nvim",
     opts = {
