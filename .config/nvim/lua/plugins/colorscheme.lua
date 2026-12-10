@@ -6,15 +6,15 @@ return {
       transparent_background = true, -- Enables transparency for the main editor window
       flavour = "mocha",
       -- flavour = "macchiato", -- Matches your Ghostty theme flavor
-      integrations = {
-        telescope = {
-          enabled = true,
-          style = "borderless", -- Looks better with transparent layouts
-        },
-        which_key = true,
-        gitsigns = true,
+      float = {
+        transparent = true, -- Keeps floating popups (Noice, Snacks, Lazy) transparent in Ghostty
+        solid = false,
       },
-
+      integrations = {
+        blink_cmp = true,
+        gitsigns = true,
+        which_key = true,
+      },
       custom_highlights = function(colors)
         return {
           -- 1. Styles the column 80 vertical indicator bar guide
@@ -35,18 +35,14 @@ return {
   {
     "samharju/synthweave.nvim",
     lazy = false,
-    priority = 1000,
-    config = function()
-      require("synthweave").setup({
-        transparent = true, -- Keeps your transparent layout preference
-      })
-    end,
+    opts = {
+      transparent = true,
+    },
   },
 
   {
     "Shatur/neovim-ayu",
     lazy = false,
-    priority = 1000,
     config = function()
       require("ayu").setup({
         mirage = true, -- Set to true to use the mirage variant
@@ -58,15 +54,8 @@ return {
 
   {
     "rebelot/kanagawa.nvim",
-    -- config = function()
-    --   require("synthweave").setup({
-    --     transparent = true, -- Keeps your transparent layout preference
-    --   })
-    -- end,
-    lazy = false, -- Load immediately during startup
-    priority = 1000, -- Load before all other plugins
+    lazy = true,
     opts = {
-      -- You can add theme-specific configuration here
       compile = true, -- enable compiling the theme
       undercurl = true, -- enable undercurls
       commentStyle = { italic = true },
