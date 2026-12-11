@@ -7,9 +7,10 @@ return {
       options = {
         mode = "buffers",
         always_show_bufferline = true, -- Ensures the header panels stay up even with 1 file open
+        show_buffer_close_icons = true,
 
         -- 1. Fancy Tab Shapes: "slant", "padded_slant", "slope", "padded_slope", or "thick"
-        separator_style = "slant",
+        separator_style = "thin",
 
         -- 2. Active Tab Indicator: "underline", "icon", or "none"
         indicator = {
@@ -20,7 +21,8 @@ return {
         hover = {
           enabled = true,
           delay = 0,
-          reveal = { "close" },
+          reveal = {},
+          -- reveal = { "close" },
         },
 
         -- 4. Clean Nerd Font Icons

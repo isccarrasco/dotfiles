@@ -12,6 +12,7 @@ return {
       },
       integrations = {
         blink_cmp = true,
+        bufferline = true,
         gitsigns = true,
         which_key = true,
       },
