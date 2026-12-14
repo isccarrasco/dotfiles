@@ -15,7 +15,7 @@ return {
           enabled = true,
           clear_in_insert_mode = true, -- don't churn images while typing
           download_remote_images = true,
-          only_render_image_at_cursor = true,
+          only_render_image_at_cursor = false, -- true,
           only_render_image_at_cursor_mode = "inline",
           floating_windows = false,
           filetypes = { "markdown", "vimwiki" },
@@ -62,7 +62,7 @@ return {
       -- and TextChanged, which spawned mmdc/plantuml/d2 on every text change and
       -- was the main cause of markdown feeling slow. Rendering is now on demand.
       events = {
-        render_buffer = { "BufWinEnter", "BufWritePost" },
+        render_buffer = { "BufWinEnter", "BufWritePost", "InsertLeave" },
         clear_buffer = { "BufLeave" },
       },
       renderer_options = {
@@ -97,6 +97,21 @@ return {
         -- },
       },
     },
+    config = function(_, opts)
+      require("diagram").setup(opts)
+
+      -- Re-trigger render 150ms after Markdown loads so Treesitter & window size are ready
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = { "markdown" },
+        callback = function(args)
+          vim.defer_fn(function()
+            if vim.api.nvim_buf_is_valid(args.buf) and vim.fn.bufwinid(args.buf) ~= -1 then
+              require("diagram").render()
+            end
+          end, 150)
+        end,
+      })
+    end,
     keys = {
       {
         "<leader>md",
@@ -105,6 +120,14 @@ return {
         end,
         ft = "markdown",
         desc = "Preview diagram in popup",
+      },
+      {
+        "<leader>mr",
+        function()
+          require("diagram").render()
+        end,
+        ft = "markdown",
+        desc = "Render / refresh diagrams",
       },
       {
         "<leader>mD",
